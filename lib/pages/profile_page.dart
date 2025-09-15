@@ -17,7 +17,10 @@ class ProfilePage extends StatelessWidget {
               style: TextStyle(fontSize: 18),
             ),
             SizedBox(height: 12),
-            Text("Versi: 1.0.0", style: TextStyle(fontSize: 18)),
+            Text(
+              "Versi: 1.0.0",
+              style: TextStyle(fontSize: 18),
+            ),
             SizedBox(height: 12),
             Text(
               "Developer: Muhammad Rifqi Syazani",

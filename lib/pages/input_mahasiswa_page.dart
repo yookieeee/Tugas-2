@@ -25,16 +25,18 @@ class _InputMahasiswaPageState extends State<InputMahasiswaPage> {
         'kontak': _kontakController.text,
       });
     } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Semua field harus diisi!")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Semua field harus diisi!")),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Input Data Mahasiswa")),
+      appBar: AppBar(
+        title: const Text("Input Data Mahasiswa"),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -73,7 +75,10 @@ class _InputMahasiswaPageState extends State<InputMahasiswaPage> {
               ),
             ),
             const SizedBox(height: 24),
-            ElevatedButton(onPressed: _simpanData, child: const Text("Simpan")),
+            ElevatedButton(
+              onPressed: _simpanData,
+              child: const Text("Simpan"),
+            ),
           ],
         ),
       ),

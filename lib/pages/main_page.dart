@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'input_mahasiswa_page.dart';
 import 'profile_page.dart';
+import 'counter_page.dart';
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -13,12 +14,12 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   List<Map<String, String>> dataMahasiswa = [];
 
-  // Fungsi untuk melakukan panggilan
   Future<void> _callNumber(String number) async {
     final Uri url = Uri(scheme: 'tel', path: number);
-
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      throw Exception('Tidak bisa membuka dialer');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Tidak bisa membuka aplikasi telepon")),
+      );
     }
   }
 
@@ -27,7 +28,6 @@ class _MainPageState extends State<MainPage> {
       context,
       MaterialPageRoute(builder: (context) => const InputMahasiswaPage()),
     );
-
     if (result != null) {
       setState(() {
         dataMahasiswa.add(Map<String, String>.from(result));
@@ -42,10 +42,62 @@ class _MainPageState extends State<MainPage> {
     );
   }
 
+  void _navigateToCounterPage() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const CounterPage()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Data Mahasiswa"), centerTitle: true),
+      appBar: AppBar(
+        title: const Text("Data Mahasiswa"),
+        centerTitle: true,
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.deepPurple),
+              child: Text(
+                "Navigation",
+                style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text("Main Page"),
+              selected: true,
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text("Profile"),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ProfilePage()),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.countertops),
+              title: const Text("Counter"),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const CounterPage()),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
       body: dataMahasiswa.isEmpty
           ? const Center(child: Text("Belum ada data"))
           : ListView.builder(
@@ -92,6 +144,12 @@ class _MainPageState extends State<MainPage> {
             heroTag: "profile",
             onPressed: _navigateToProfilePage,
             child: const Icon(Icons.person),
+          ),
+          const SizedBox(height: 10),
+          FloatingActionButton(
+            heroTag: "counter",
+            onPressed: _navigateToCounterPage,
+            child: const Icon(Icons.countertops),
           ),
         ],
       ),
